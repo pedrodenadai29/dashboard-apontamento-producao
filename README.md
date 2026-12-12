@@ -1,150 +1,90 @@
-# 📊 Dashboard de Apontamento de Produtos
+# Dashboard de Apontamento de Produtos
 
-Este projeto tem como objetivo monitorar a movimentação de produtos nas diferentes fases de produção de uma fábrica, proporcionando uma visão clara e detalhada do status de cada item. Através de um dashboard interativo, os responsáveis administrativos podem acompanhar o andamento da produção, identificar gargalos, medir o cumprimento das metas e visualizar o histórico das movimentações de forma dinâmica.
+Aplicação local em Python/Dash para acompanhar a movimentação de produtos entre etapas de produção, visualizar indicadores do fluxo e manter um histórico das transferências realizadas.
 
----
+## Fluxo produtivo configurado
 
-## ⚙️ Como Funciona?
+A versão atual trabalha com cinco etapas fixas, nesta ordem:
 
-### 🧠 Funcionalidades
+1. SETOR MONTAGEM DE BASE
+2. SETOR DE PINTURA
+3. SETOR ACABAMENTO FINAL
+4. SETOR DE EXPEDIÇÃO
+5. PRODUTO LIBERADO
 
-- Visualização do status de produtos em diferentes setores da fábrica.
-  
-- Acompanhamento do progresso da produção e cumprimento de metas.
-  
-- Histórico das movimentações de produtos entre setores, com exportação para Excel.
-  
-- Interface interativa para movimentação manual dos produtos entre os setores.
-  
-- Filtros para facilitar a busca e visualização de produtos.
-  
-- Exibição de métricas como total de produtos em cada setor e percentual de progresso.
-  
-### 📥 **Entrada de Dados**
+Ao clicar no botão de um produto, o sistema registra a movimentação para a etapa seguinte. O fluxo e os nomes dos setores estão definidos diretamente no script.
 
-   - Os dados inciais de processamento são importados de uma planilha do Excel `.xlsx` (👉 [Clique aqui para visualizar o arquivo](https://github.com/azedokilmi/dashboard-apontamento-producao/blob/main/apontamento_inicial.xlsx)) onde se tem a informação de qual produto esta presente em determinado setor.
+## Funcionalidades
 
-   ![Prévia da Planilha de Dados Inicial.xlsx](https://github.com/azedokilmi/dashboard-apontamento-producao/blob/main/previa-inicial.png)
-     
-   - Os dados de movimentação dos produtos são manipulados diretamente no sistema, com atualizações manuais realizadas pelos responsáveis por cada setor.
-   
-### 📊 **Visualização e Interatividade**
+- Visualização dos produtos agrupados por setor.
+- Movimentação manual de um produto para a próxima etapa.
+- Pesquisa textual de produtos.
+- Indicadores de total de produtos, itens em andamento, finalizados e percentual de progresso.
+- Registro de cada movimentação com produto, origem, destino e data/hora.
+- Ação **ATUALIZAR** para exportar o estado atual para uma planilha Excel.
+- Ação **REINICIAR** para recarregar a distribuição da planilha inicial.
 
-   - O sistema oferece um layout visual com a exibição de produtos em cada setor, permitindo um acompanhamento visual do fluxo de produção.
-     
-   - Cada célula do dashboard pode ser clicada para registrar ou atualizar a movimentação do produto.
-     
-   - O dashboard exibe as métricas de produção, como o total de produtos em andamento e o número de produtos finalizados.
+## Entrada de dados
 
-### 💾 **Exportação de Dados**
+O arquivo inicial é uma planilha `.xlsx` organizada por linhas:
 
-   - O histórico das movimentações é exportado automaticamente para uma planilha em Excel `.xlsx` (👉 [Clique aqui para visualizar o arquivo](https://github.com/azedokilmi/dashboard-apontamento-producao/blob/main/historico-movimentacoes.xlsx)) com os seguintes campos:
-     
-     - Produto, Origem, Destino, DataHora.
+- Primeira coluna: nome do setor.
+- Colunas seguintes: códigos ou identificadores dos produtos presentes naquele setor.
+- Os nomes dos setores precisam corresponder aos cinco nomes fixados no código.
 
-   - Caso seja necessário atualizar a planilha de dados de importação é possível através da opção "ATUALIZAR" do dashboard baixar outra planilha em Excel `.xlsx` (👉 [Clique aqui para visualizar o arquivo](https://github.com/azedokilmi/dashboard-apontamento-producao/blob/main/apontamento-final.xlsx)) com as informações que foram registradas até o momento, para guardar essas informações e atualizar no dia seguinte a planilha de importação.
+O repositório contém o exemplo `apontamento-inicial.xlsx`. Entretanto, o script procura o arquivo `apontamento_inicial.xlsx` (com sublinhado) na Área de Trabalho do Windows. Copie/renomeie o exemplo para esse nome ou altere o caminho em `initial_state` no arquivo `APONTAMENTO-DE-PRODUTOS.py`.
 
-   ![Prévia da Planilha de Atualização.xlsx](https://github.com/azedokilmi/dashboard-apontamento-producao/blob/main/previa-final.png)
+## Arquivos de saída
 
----
+- `historico_movimentacoes.xlsx`: histórico acumulado das movimentações, com as colunas `Produto`, `Origem`, `Destino` e `DataHora`.
+- `apontamento_final.xlsx`: fotografia atual dos produtos por setor, exportada pela ação **ATUALIZAR**.
 
-## 🧪 Detalhes Técnicos
+Os dois caminhos de saída estão fixados no código em `C:\Users\pcicilini.CORP\Desktop`. O histórico também utiliza esse caminho. Ajuste `CAMINHO_HISTORICO` e o parâmetro `caminho_saida` se o diretório do computador for diferente.
 
-- O sistema foi desenvolvido em Python utilizando a biblioteca Dash para a criação de interfaces web interativas.
-  
-- O dashboard é projetado para ser visual e dinâmico, permitindo que os usuários administrativos possam interagir diretamente com o sistema e registrar as movimentações, podendo atualizar os dados quando quiser salvando em um arquivo Excel pelo botão "ATUALIZAR" e podendo retornar todos os produtos para a primeira etapa da produção pelo botão "REINICIAR".
-  
-- O projeto inclui um mecanismo de atualização em tempo real, com a possibilidade de integração futura com sistemas ERP (TOTVS, SAP, etc.) para atualizar automaticamente o fluxo de produção.
+Os arquivos de exemplo do repositório usam hífens (`historico-movimentacoes.xlsx` e `apontamento-final.xlsx`); os nomes usados durante a execução possuem sublinhados.
 
----
+## Requisitos e instalação
 
-## 🚀 Passo a Passo da Execução
+- Python 3.8 ou superior.
+- Dash.
+- Dash Bootstrap Components.
+- Pandas.
+- OpenPyXL para leitura e gravação de arquivos `.xlsx`.
 
-### 📁 Preparar os Arquivos
+Instale as dependências:
 
-#### `APONTAMENTO-DE-PRODUTOS.py`
+~~~bash
+pip install dash dash-bootstrap-components pandas openpyxl
+~~~
 
-- Script principal do projeto que deve estar localizado em sua máquina.
+## Executar
 
-- Para a sua execucação é necessário fazer upload do arquivo no programa do JupyterLab, VS Code ou outros programas de codagem para ter interatividade com o dashboard.
+1. Coloque a planilha inicial no caminho e com o nome esperados, ou ajuste a constante no script.
+2. Abra o terminal na pasta do projeto.
+3. Execute:
 
-- Ambos os programas são gratuitos e de fácil acesso, sendo necessário apenas a instalação deles e posteriormente a instalação das bibliotecas em questão.
+~~~bash
+python APONTAMENTO-DE-PRODUTOS.py
+~~~
 
-### ▶️ Rodar o Programa
+O Dash iniciará o servidor local; acesse o endereço informado no terminal (por padrão, `http://127.0.0.1:8050`).
 
-Para rodar o programa, siga os passos abaixo:
+A interface utiliza folhas de estilo Bootstrap e Font Awesome externas. A conexão com a internet é necessária para carregar esses recursos visuais.
 
-1. **Tenha o Python instalado e Programa de Codagem (Jupyter Lab ou VS Code)**
-   
-   Recomendado: Python 3.8+
+## Prévia
 
-2. **Instale as dependências do projeto** (caso ainda não tenha feito):
-   
-   Abra o terminal do programa de codagem e execute o seguinte comando para instalar as bibliotecas necessárias:
+![Dashboard de apontamento](previa-dashboard.png)
 
-   ```bash
-   pip install dash pandas
-   ```
+![Planilha inicial](previa-inicial.png)
 
-4. **Execute o programa**:
-  
-   No programa faça o upload do arquivo `.py` (👉 [Clique aqui para visualizar o arquivo](https://github.com/azedokilmi/dashboard-apontamento-producao/blob/main/APONTAMENTO-DE-PRODUTOS.py)) que pode estar em qualquer lugar da máquina (preferencialmente na área de trabalho):
-   
-   Após a execução do script pelo programa, o dashboard será criado dentro do programa e os arquivos de saída como histórico e dados atualizados serão gerados na área de trabalho.
+![Planilha exportada](previa-final.png)
 
-## 📂 O que será Gerado
+![Histórico de movimentações](previa-historico.png)
 
-Após rodar o programa, teremos então a geração do dashboard.
+## Arquitetura e limites da versão atual
 
-- 📈 **Dashboard Interativo**
-  
-  - Um dashboard com opção dinâmica de movimentar os produtos pelos setores a medida que eles forem sendo apontados e seus processos forem sendo finalizados até a etapa final de entrega ao cliente final. Além do informativo sobre o progresso da fabricação diária da fábrica.
- 
-  ![Prévia do Dashboard](https://github.com/azedokilmi/dashboard-apontamento-producao/blob/main/previa-dashboard.png)
-
-- 📋  **Histórico de Movimentação**
-  
-  - Um arquivo detalhado de todos os movimentos que foram feitos com o produto, ou seja, todas as suas transições pelos setores e suas respectivas datas e horas de movimentação.
- 
-  ![Prévia da Planilha de Histórico de Movimentações .xlsx](https://github.com/azedokilmi/dashboard-apontamento-producao/blob/main/previa-historico.png)
-
-### 🛠️ Planos futuros
-
-- ✅ **Controle por setor**: cada setor poderá mover apenas os produtos sob sua responsabilidade.
-  
-- 🔗 **Integração automática com ERP/APS** (como TOTVS, SAP, Drummer):
-  
-  - Produtos programados entrarão automaticamente no sistema no início do dia.
-    
-  - A movimentação entre setores será feita a partir de eventos no sistema ERP.
- 
-- 📋 **Informações enriquecidas**:
-  
-  - Nome completo do produto.
-    
-  - Cliente responsável.
-    
-  - Horário exato da mudança de setor.
-    
-  - Outros dados relevantes conforme necessidade.
-
-### 💡 Possíveis melhorias adicionais
-
-- Dashboard de **KPIs por turno/dia/setor**.
-  
-- **Categorizacão dos produtos** por tipo ou prioridade.
-  
-- Interface de **usuários com permissões específicas**.
-  
-- **Notificações por e-mail ou sistema** ao detectar gargalos ou produtos parados por muito tempo.
-  
-- Integração com **banco de dados SQL/PostgreSQL** para maior escalabilidade.
-
-- Criação de um executável que permita que o dashboard seja aberto de forma atualizada com o banco de dados com apenas um clique, não sendo necessário ser executado o script toda vez que ele for usado e tendo que importar dados de planilha Excel.
-
----
-
-## ✍️ Autor
-
-Feito com dedicação por Pedro Cicilini de Nadai 💪\
-GitHub: [@azedokilmi](https://github.com/azedokilmi)
+- Aplicação Dash executada localmente, com estado operacional mantido durante a execução.
+- Persistência baseada em arquivos Excel locais; não há banco de dados integrado nesta versão.
+- Não há autenticação, controle de acesso por setor ou sincronização automática com TOTVS, SAP ou APS no código atual.
+- O botão de movimentação segue a sequência fixa de setores; não é um editor livre de rotas.
+- O modo `debug=True` está habilitado no script para desenvolvimento. Não exponha o servidor diretamente à rede sem implementar controles de segurança e acesso.
