@@ -31,6 +31,7 @@ O arquivo inicial é uma planilha `.xlsx` organizada por linhas:
 - Primeira coluna: nome do setor.
 - Colunas seguintes: códigos ou identificadores dos produtos presentes naquele setor.
 - Os nomes dos setores precisam corresponder aos cinco nomes fixados no código.
+- Códigos de produtos com zeros à esquerda devem estar armazenados como texto na planilha; a conversão para texto feita depois da leitura não recupera zeros que o Excel tenha armazenado como número.
 
 O repositório contém o exemplo `apontamento-inicial.xlsx`. Entretanto, o script procura o arquivo `apontamento_inicial.xlsx` (com sublinhado) na Área de Trabalho do Windows. Copie/renomeie o exemplo para esse nome ou altere o caminho em `initial_state` no arquivo `APONTAMENTO-DE-PRODUTOS.py`.
 
