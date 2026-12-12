@@ -1,5 +1,7 @@
 # Dashboard de Apontamento de Produtos
 
+**Visibilidade:** pública · **Branch principal:** `main` · **Categoria:** dashboard local de produção
+
 Aplicação local em Python/Dash para acompanhar a movimentação de produtos entre etapas de produção, visualizar indicadores do fluxo e manter um histórico das transferências realizadas.
 
 ## Fluxo produtivo configurado
