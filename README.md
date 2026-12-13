@@ -41,7 +41,7 @@ Requisitos: Python 3.8 ou superior, Dash, Dash Bootstrap Components, Pandas e Op
 Abra um terminal na pasta do projeto e execute:
 
 ~~~bash
-python -m pip install dash dash-bootstrap-components pandas openpyxl
+python -m pip install -r requirements.txt
 python APONTAMENTO-DE-PRODUTOS.py
 ~~~
 
@@ -71,7 +71,7 @@ Os arquivos de exemplo versionados usam hífens: [historico-movimentacoes.xlsx](
 - Persistência em arquivos Excel locais, sem banco de dados integrado.
 - Não há autenticação, controle de acesso por setor ou sincronização automática com TOTVS, SAP ou APS nesta versão.
 - O fluxo segue a sequência fixa de setores; não é um editor livre de rotas.
-- O modo `debug=True` está habilitado para desenvolvimento. Não exponha o servidor diretamente à rede sem implementar controles de segurança e acesso.
+- O modo de depuração fica desativado por padrão. Para desenvolvimento local, defina `APONTAMENTO_DEBUG=1` antes de iniciar. Não exponha o servidor diretamente à rede sem implementar controles de segurança e acesso.
 
 ## Dados e publicação — 13/12/2026
 
