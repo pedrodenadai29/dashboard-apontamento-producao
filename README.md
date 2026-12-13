@@ -1,88 +1,44 @@
-# Dashboard de Apontamento de Produtos
+# Production Tracking Dashboard
 
-**Demonstração:** Dashboard Python/Dash local com planilha sintética.
+[Português (Brasil)](README.pt-BR.md) · [Automated checks](https://github.com/pedrodenadai29/dashboard-apontamento-producao/actions) · [Visual portfolio](https://github.com/pedrodenadai29/pedrodenadai29/blob/main/docs/portfolio-previews.md)
 
-**Validações:** [GitHub Actions](https://github.com/pedrodenadai29/dashboard-apontamento-producao/actions)
+## Overview
 
-Aplicação local em Python/Dash para acompanhar a movimentação de produtos entre etapas de produção, visualizar indicadores do fluxo e manter um histórico das transferências. Os dados publicados são sintéticos.
+Local Python/Dash dashboard that tracks product movement across manufacturing stages, displays progress metrics and records transfer history. Published examples are synthetic.
 
-## Demonstração visual
+## Features
 
-![Prévia real da aplicação](docs/demo-preview.jpg)
+- Sector-based product display and text search; manual transfer to the next stage.
+- Totals, work in progress, completed products and progress percentage.
+- Timestamped movement history and Excel export; reset to the initial workbook.
 
-Dashboard executado localmente com nove produtos fictícios (DEMO-001 a DEMO-009). Os indicadores representam apenas essa simulação.
+## Visual demonstration
 
-## Funcionalidades
+![Production tracking dashboard — synthetic example](docs/demo-preview.jpg)
 
-- Visualização dos produtos agrupados por setor e pesquisa textual.
-- Movimentação manual de cada produto para a próxima etapa.
-- Indicadores de total de produtos, itens em andamento, finalizados e percentual de progresso.
-- Registro das movimentações com produto, origem, destino e data/hora.
-- Ação **ATUALIZAR** para exportar o estado atual para Excel.
-- Ação **REINICIAR** para recarregar a distribuição da planilha inicial.
+The reviewed local example uses nine fictional products.
 
-## Fluxo produtivo configurado
+## Technology stack
 
-A versão atual trabalha com cinco etapas fixas, nesta ordem:
+Python, Dash, Dash Bootstrap Components, Pandas, OpenPyXL, external Bootstrap and Font Awesome assets. Local Excel persistence.
 
-1. SETOR MONTAGEM DE BASE
-2. SETOR DE PINTURA
-3. SETOR ACABAMENTO FINAL
-4. SETOR DE EXPEDIÇÃO
-5. PRODUTO LIBERADO
+## Installation and usage
 
-Ao clicar no botão de um produto, o sistema registra a movimentação para a etapa seguinte. Os nomes dos setores e a sequência estão definidos no script.
+Requires Python 3.8+ as documented and a compatible dependency environment.
 
-## Entrada de dados
-
-A planilha inicial `.xlsx` é lida sem cabeçalho:
-
-- Primeira coluna: nome do setor.
-- Colunas seguintes: códigos ou identificadores dos produtos presentes naquele setor.
-- Os nomes dos setores devem corresponder aos cinco nomes configurados.
-- Códigos com zeros à esquerda devem ser armazenados como texto no Excel; converter para texto após a leitura não recupera zeros já perdidos.
-
-O exemplo [apontamento-inicial.xlsx](apontamento-inicial.xlsx) é utilizado por padrão.
-
-## Requisitos e execução
-
-Requisitos: Python 3.8 ou superior, Dash, Dash Bootstrap Components, Pandas e OpenPyXL.
-
-Abra um terminal na pasta do projeto e execute:
-
-~~~bash
+```bash
 python -m pip install -r requirements.txt
 python APONTAMENTO-DE-PRODUTOS.py
-~~~
+```
 
-Acesse o endereço informado no terminal (por padrão, `http://127.0.0.1:8050`). A interface utiliza Bootstrap e Font Awesome externos; a conexão com a internet é necessária para carregar esses recursos visuais.
+Open `http://127.0.0.1:8050`. Input workbook `apontamento-inicial.xlsx` has no header: first column contains the configured sector name; subsequent columns contain product IDs. Keep leading-zero IDs as text. The fixed stages are base assembly, painting, final finishing, shipping and released product (use their actual Portuguese names in the workbook). Set `APONTAMENTO_ARQUIVO_INICIAL` or `APONTAMENTO_DIRETORIO` to override the defaults. Generated files are `historico_movimentacoes.xlsx` and `apontamento_final.xlsx`.
 
-### Configuração dos caminhos
+## Data, security and limitations
 
-| Variável de ambiente | Finalidade | Padrão |
-| --- | --- | --- |
-| `APONTAMENTO_ARQUIVO_INICIAL` | Planilha de entrada | `apontamento-inicial.xlsx` na pasta do script |
-| `APONTAMENTO_DIRETORIO` | Pasta de saída | `dados/` na pasta do script |
+This local demonstration has no authentication, multi-user database, or automatic ERP/APS integration. The production sequence is fixed. Debug mode is disabled by default (`APONTAMENTO_DEBUG=1` enables it for local development). Do not expose it on a network without additional controls. Real data must remain outside Git; removal from the current tree does not erase history.
 
-Configure essas variáveis antes de iniciar o programa caso queira utilizar outras pastas ou planilhas. Não é necessário editar as constantes do script para essa finalidade.
+## Project documentation
 
-## Arquivos de saída
+[Initial workbook](apontamento-inicial.xlsx) · [Main script](APONTAMENTO-DE-PRODUTOS.py) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md)
 
-| Arquivo gerado | Finalidade |
-| --- | --- |
-| `historico_movimentacoes.xlsx` | Histórico acumulado com as colunas `Produto`, `Origem`, `Destino` e `DataHora`. |
-| `apontamento_final.xlsx` | Distribuição atual dos produtos por setor, exportada pela ação **ATUALIZAR**. |
-
-Os arquivos de exemplo versionados usam hífens: [historico-movimentacoes.xlsx](historico-movimentacoes.xlsx) e [apontamento-final.xlsx](apontamento-final.xlsx). Os arquivos gerados durante a execução usam sublinhados e são gravados na pasta de saída configurada.
-
-## Arquitetura e limitações
-
-- Aplicação Dash local, com estado mantido durante a execução.
-- Persistência em arquivos Excel locais, sem banco de dados integrado.
-- Não há autenticação, controle de acesso por setor ou sincronização automática com TOTVS, SAP ou APS nesta versão.
-- O fluxo segue a sequência fixa de setores; não é um editor livre de rotas.
-- O modo de depuração fica desativado por padrão. Para desenvolvimento local, defina `APONTAMENTO_DEBUG=1` antes de iniciar. Não exponha o servidor diretamente à rede sem implementar controles de segurança e acesso.
-
-## Dados e publicação — 13/12/2026
-
-Os arquivos de entrada incluídos nesta versão contêm somente exemplos sintéticos. Imagens, PDFs e planilhas operacionais anteriores foram retirados da árvore atual. Relatórios podem ser gerados localmente com os exemplos. Dados reais devem ficar em pasta local fora do Git. A remoção da versão atual **não remove cópias dos commits antigos**; a auditoria de histórico registra essa pendência separadamente.
+The original Portuguese documentation is preserved in [README.pt-BR.md](README.pt-BR.md), including additional configuration details and limitations.
