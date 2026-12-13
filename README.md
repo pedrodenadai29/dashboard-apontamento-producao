@@ -35,14 +35,14 @@ O arquivo inicial é uma planilha `.xlsx` organizada por linhas:
 - Os nomes dos setores precisam corresponder aos cinco nomes fixados no código.
 - Códigos de produtos com zeros à esquerda devem estar armazenados como texto na planilha; a conversão para texto feita depois da leitura não recupera zeros que o Excel tenha armazenado como número.
 
-O repositório contém o exemplo `apontamento-inicial.xlsx`. Entretanto, o script procura o arquivo `apontamento_inicial.xlsx` (com sublinhado) na Área de Trabalho do Windows. Copie/renomeie o exemplo para esse nome ou altere o caminho em `initial_state` no arquivo `APONTAMENTO-DE-PRODUTOS.py`.
+O repositório contém o exemplo `apontamento-inicial.xlsx`. O script usa esse exemplo por padrão. Para selecionar outra planilha, configure `APONTAMENTO_ARQUIVO_INICIAL`.
 
 ## Arquivos de saída
 
 - `historico_movimentacoes.xlsx`: histórico acumulado das movimentações, com as colunas `Produto`, `Origem`, `Destino` e `DataHora`.
 - `apontamento_final.xlsx`: fotografia atual dos produtos por setor, exportada pela ação **ATUALIZAR**.
 
-Os dois caminhos de saída estão fixados no código em `C:\Users\pcicilini.CORP\Desktop`. O histórico também utiliza esse caminho. Ajuste `CAMINHO_HISTORICO` e o parâmetro `caminho_saida` se o diretório do computador for diferente.
+Os dois caminhos de saída estão fixados no código em `./dados`. O histórico também utiliza esse caminho. Ajuste `CAMINHO_HISTORICO` e o parâmetro `caminho_saida` se o diretório do computador for diferente.
 
 Os arquivos de exemplo do repositório usam hífens (`historico-movimentacoes.xlsx` e `apontamento-final.xlsx`); os nomes usados durante a execução possuem sublinhados.
 
@@ -76,13 +76,9 @@ A interface utiliza folhas de estilo Bootstrap e Font Awesome externas. A conex�
 
 ## Prévia
 
-![Dashboard de apontamento](previa-dashboard.png)
 
-![Planilha inicial](previa-inicial.png)
 
-![Planilha exportada](previa-final.png)
 
-![Histórico de movimentações](previa-historico.png)
 
 ## Arquitetura e limites da versão atual
 
@@ -91,3 +87,9 @@ A interface utiliza folhas de estilo Bootstrap e Font Awesome externas. A conex�
 - Não há autenticação, controle de acesso por setor ou sincronização automática com TOTVS, SAP ou APS no código atual.
 - O botão de movimentação segue a sequência fixa de setores; não é um editor livre de rotas.
 - O modo `debug=True` está habilitado no script para desenvolvimento. Não exponha o servidor diretamente à rede sem implementar controles de segurança e acesso.
+
+## Publicação segura — 13/12/2026
+
+Os arquivos de entrada incluídos nesta versão contêm somente exemplos sintéticos. Imagens, PDFs e planilhas operacionais anteriores foram retirados da árvore atual. Gráficos e relatórios podem ser gerados localmente com os exemplos. Dados reais devem ficar em pasta local ignorada pelo Git. A remoção da versão atual **não remove cópias dos commits antigos**; a auditoria de histórico registra essa pendência separadamente.
+
+`APONTAMENTO_ARQUIVO_INICIAL` define a planilha de entrada; `APONTAMENTO_DIRETORIO` define a pasta de saídas. O padrão usa `apontamento-inicial.xlsx` da pasta do projeto e `dados/` para saídas.

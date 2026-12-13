@@ -5,6 +5,11 @@ import pandas as pd
 from datetime import datetime
 import os
 
+PASTA_PROJETO = os.path.dirname(os.path.abspath(__file__))
+PASTA_DADOS = os.environ.get('APONTAMENTO_DIRETORIO', os.path.join(PASTA_PROJETO, 'dados'))
+os.makedirs(PASTA_DADOS, exist_ok=True)
+ARQUIVO_INICIAL = os.environ.get('APONTAMENTO_ARQUIVO_INICIAL', os.path.join(PASTA_PROJETO, 'apontamento-inicial.xlsx'))
+
 # Define os nomes dos setores
 sectors = [
     "SETOR MONTAGEM DE BASE",
@@ -15,7 +20,7 @@ sectors = [
 ]
 
 # Caminho para o histórico
-CAMINHO_HISTORICO = r"C:\Users\pcicilini.CORP\Desktop\historico_movimentacoes.xlsx"
+CAMINHO_HISTORICO = os.path.join(PASTA_DADOS, 'historico_movimentacoes.xlsx')
 
 # Função para carregar planilha no formato: setores em linhas, produtos em colunas
 def carregar_planilha_por_setor(caminho_arquivo):
@@ -48,7 +53,7 @@ def salvar_historico(produto, origem, destino):
     
     df.to_excel(CAMINHO_HISTORICO, index=False)
 
-def salvar_planilha_por_setor(state, caminho_saida=r"C:\Users\pcicilini.CORP\Desktop\apontamento_final.xlsx"):    
+def salvar_planilha_por_setor(state, caminho_saida=os.path.join(PASTA_DADOS, 'apontamento_final.xlsx')):    
     max_len = max(len(linha) for linha in state)
     data = []
 
@@ -60,7 +65,7 @@ def salvar_planilha_por_setor(state, caminho_saida=r"C:\Users\pcicilini.CORP\Des
     df.to_excel(caminho_saida, index=False, header=False)
 
 # Carrega o estado inicial da planilha
-initial_state = carregar_planilha_por_setor(r"C:\Users\pcicilini.CORP\Desktop\apontamento_inicial.xlsx")
+initial_state = carregar_planilha_por_setor(ARQUIVO_INICIAL)
 
 # Função para calcular as métricas
 def calcular_metricas(state):
@@ -157,7 +162,7 @@ def update_grid(n_clicks, btn_reiniciar, btn_atualizar, input_search_submit, sta
     feedback = dash.no_update
 
     if triggered_id == "btn-reiniciar":
-        updated_state = carregar_planilha_por_setor(r"C:\Users\pcicilini.CORP\Desktop\apontamento_inicial.xlsx")
+        updated_state = carregar_planilha_por_setor(ARQUIVO_INICIAL)
     elif isinstance(triggered_id, dict) and "-" in triggered_id.get("index"):
         row_idx, prod = triggered_id["index"].split("-")
         row_idx = int(row_idx)
