@@ -1,5 +1,9 @@
 # Dashboard de Apontamento de Produtos
 
+**Demonstração:** Dashboard Python/Dash local com planilha sintética.
+
+**Validações:** [GitHub Actions](https://github.com/pedrodenadai29/dashboard-apontamento-producao/actions)
+
 Aplicação local em Python/Dash para acompanhar a movimentação de produtos entre etapas de produção, visualizar indicadores do fluxo e manter um histórico das transferências. Os dados publicados são sintéticos.
 
 ## Funcionalidades
