@@ -6,6 +6,12 @@
 
 Aplicação local em Python/Dash para acompanhar a movimentação de produtos entre etapas de produção, visualizar indicadores do fluxo e manter um histórico das transferências. Os dados publicados são sintéticos.
 
+## Demonstração visual
+
+![Prévia real da aplicação](docs/demo-preview.jpg)
+
+Dashboard executado localmente com nove produtos fictícios (DEMO-001 a DEMO-009). Os indicadores representam apenas essa simulação.
+
 ## Funcionalidades
 
 - Visualização dos produtos agrupados por setor e pesquisa textual.
