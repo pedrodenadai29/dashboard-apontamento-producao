@@ -48,7 +48,7 @@ def salvar_historico(produto, origem, destino):
     }])
     
     if os.path.exists(CAMINHO_HISTORICO):
-        df_existente = pd.read_excel(CAMINHO_HISTORICO)
+        df_existente = pd.read_excel(CAMINHO_HISTORICO, dtype={'Produto': str})
         df = pd.concat([df_existente, df], ignore_index=True)
     
     df.to_excel(CAMINHO_HISTORICO, index=False)
@@ -163,20 +163,21 @@ def update_grid(n_clicks, btn_reiniciar, btn_atualizar, input_search_submit, sta
 
     if triggered_id == "btn-reiniciar":
         updated_state = carregar_planilha_por_setor(ARQUIVO_INICIAL)
-    elif isinstance(triggered_id, dict) and "-" in triggered_id.get("index"):
-        row_idx, prod = triggered_id["index"].split("-")
-        row_idx = int(row_idx)
-        if prod in updated_state[row_idx] and row_idx < len(updated_state) - 1:
-            updated_state[row_idx].remove(prod)
-            updated_state[row_idx + 1].append(prod)
-            salvar_historico(prod, sectors[row_idx], sectors[row_idx + 1])
+    elif isinstance(triggered_id, dict) and isinstance(triggered_id.get("index"), str) and "-" in triggered_id["index"]:
+        row_text, prod = triggered_id["index"].split("-", 1)
+        if row_text.isdecimal():
+            row_idx = int(row_text)
+            if 0 <= row_idx < len(updated_state) - 1 and prod in updated_state[row_idx]:
+                updated_state[row_idx].remove(prod)
+                updated_state[row_idx + 1].append(prod)
+                salvar_historico(prod, sectors[row_idx], sectors[row_idx + 1])
     elif triggered_id == "btn-atualizar":
         salvar_planilha_por_setor(updated_state)
         feedback = "Planilha exportada com sucesso!"
     
     # Se pressionar Enter no campo de busca, faz a filtragem
     if input_search_submit or search:
-        search = search.lower().strip()
+        search = (search or '').lower().strip()
         filtered_state = []
         for row in updated_state:
             filtered_row = [prod for prod in row if search in prod.lower()]
@@ -215,4 +216,4 @@ def update_grid(n_clicks, btn_reiniciar, btn_atualizar, input_search_submit, sta
     return generate_grid(display_state), updated_state, feedback, dashboard
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=os.environ.get('APONTAMENTO_DEBUG', '0') == '1')
